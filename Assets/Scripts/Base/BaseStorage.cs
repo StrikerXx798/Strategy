@@ -3,10 +3,12 @@ using UnityEngine;
 
 public class BaseStorage : MonoBehaviour
 {
-    [SerializeField] private Base _base;
     private const int DefaultResourcesCount = 0;
+    
+    [SerializeField] private Base _base;
 
     private int _resourcesCount;
+    
     public event Action<int> ResourceCountChanged;
 
     private void Start()
@@ -34,15 +36,11 @@ public class BaseStorage : MonoBehaviour
     {
         if (amount < 0)
         {
-           throw new ArgumentOutOfRangeException($"Amount count cannot be negative = ({amount})");
+            throw new ArgumentOutOfRangeException($"Amount count cannot be negative = ({amount})");
         }
 
         if (amount > _resourcesCount)
-        {
-            Debug.Log("Not enough resources");
-
             return false;
-        }
 
         _resourcesCount = Mathf.Clamp(_resourcesCount - amount, DefaultResourcesCount, int.MaxValue);
         ResourceCountChanged?.Invoke(_resourcesCount);

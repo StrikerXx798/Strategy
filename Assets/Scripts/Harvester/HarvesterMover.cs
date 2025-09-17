@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class HarvesterMover : MonoBehaviour
 {
+    private const float MinDistance = 0.1f;
+
     [SerializeField] private float _moveSpeed = 5f;
 
     private Harvester _harvester;
@@ -20,7 +22,7 @@ public class HarvesterMover : MonoBehaviour
         if (_targetPosition == null)
             return;
 
-        if (Vector3.Distance(transform.position, (Vector3)_targetPosition) < 0.1f)
+        if (Vector3.Distance(transform.position, (Vector3)_targetPosition) < MinDistance)
         {
             _targetPosition = null;
             TargetReached?.Invoke();

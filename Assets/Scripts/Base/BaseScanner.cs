@@ -46,10 +46,4 @@ public class BaseScanner : MonoBehaviour
             }
         }
     }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, _scanRadius);
-    }
 }

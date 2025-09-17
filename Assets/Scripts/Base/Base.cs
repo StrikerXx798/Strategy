@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class Base : MonoBehaviour
@@ -41,27 +40,15 @@ public class Base : MonoBehaviour
     private void SendHarvesterTask(Resource resource)
     {
         if (_taskQueue.IsResourceProcessed(resource))
-        {
-            Debug.Log($"Resource {resource.name} is already being processed!");
-
             return;
-        }
 
         if (_taskQueue.HasFreeHarvesters() == false)
-        {
-            Debug.Log("No free harvesters available!");
-
             return;
-        }
 
         var harvester = _taskQueue.GetFreeHarvester(resource);
 
         if (harvester == null)
-        {
-            Debug.Log("Failed to get a free harvester or resource is already being processed!");
-
             return;
-        }
 
         _harvesterResourceMap[harvester] = resource;
         harvester.StartTask(resource, _collectPoint.transform.position);

@@ -7,9 +7,9 @@ public class Harvester : MonoBehaviour
     private const float MiningTime = 2f;
 
     [SerializeField] private HarvesterMover _harvesterMover;
+    [SerializeField] private HarvesterAnimator _harvesterAnimator;
 
     private bool _isWorking;
-    private Animator _animator;
     private Vector3 _revertPosition;
     private Resource _currentResource;
 
@@ -19,7 +19,6 @@ public class Harvester : MonoBehaviour
     private void Awake()
     {
         _isWorking = false;
-        _animator = GetComponent<Animator>();
     }
 
     private void OnEnable()
@@ -31,10 +30,10 @@ public class Harvester : MonoBehaviour
     {
         _currentResource = resource;
         var collectPoint = resource.GetComponentInChildren<CollectPoint>();
-        
+
         if (collectPoint == null)
             return;
-        
+
         _revertPosition = revertPosition;
         TargetPositionChanged?.Invoke(collectPoint.transform.position);
     }
@@ -47,12 +46,12 @@ public class Harvester : MonoBehaviour
     private IEnumerator MiningCouroutine()
     {
         var wait = new WaitForSeconds(MiningTime);
-        _animator.SetBool("IsMining", true);
+        _harvesterAnimator.SetIsMining(true);
 
         yield return wait;
 
         _currentResource.Collect();
-        _animator.SetBool("IsMining", false);
+        _harvesterAnimator.SetIsMining(false);
         TargetPositionChanged?.Invoke(_revertPosition);
     }
 
