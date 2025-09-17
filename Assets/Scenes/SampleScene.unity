@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 45027175}
   - component: {fileID: 45027174}
   - component: {fileID: 45027173}
+  - component: {fileID: 45027177}
   m_Layer: 6
   m_Name: Ground
   m_TagString: Untagged
@@ -229,6 +230,18 @@ Transform:
   - {fileID: 90003277}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &45027177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 45027172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4c14205b37e481aa127fbe7102d3378, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &90003276
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,7 +289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _prefab: {fileID: 5533824996231178071, guid: 405a2201632aad64a81e9ee5ef91893e, type: 3}
   _maxPoolSize: 25
-  _repeatRate: 4
+  _repeatRate: 3
 --- !u!65 &90003279
 BoxCollider:
   m_ObjectHideFlags: 0

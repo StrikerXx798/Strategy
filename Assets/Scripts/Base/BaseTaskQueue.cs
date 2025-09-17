@@ -6,7 +6,6 @@ public class BaseTaskQueue : MonoBehaviour
 {
     private readonly List<Harvester> _freeHarvesters = new List<Harvester>();
     private readonly List<Harvester> _busyHarvesters = new List<Harvester>();
-    private readonly HashSet<Resource> _processedResources = new HashSet<Resource>();
 
     public void AddHarvester(Harvester harvester)
     {
@@ -20,18 +19,14 @@ public class BaseTaskQueue : MonoBehaviour
         harvester.TaskEnded += OnHarvesterTaskEnded;
     }
 
-    public Harvester GetFreeHarvester(Resource resource)
+    public Harvester GetFreeHarvester()
     {
         if (_freeHarvesters.Count == 0)
-            return null;
-
-        if (_processedResources.Contains(resource))
             return null;
 
         var harvester = _freeHarvesters.First();
         _freeHarvesters.Remove(harvester);
         _busyHarvesters.Add(harvester);
-        _processedResources.Add(resource);
 
         return harvester;
     }
@@ -41,15 +36,6 @@ public class BaseTaskQueue : MonoBehaviour
         return _freeHarvesters.Count > 0;
     }
 
-    public bool IsResourceProcessed(Resource resource)
-    {
-        return _processedResources.Contains(resource);
-    }
-
-    public void ReleaseResource(Resource resource)
-    {
-        _processedResources.Remove(resource);
-    }
 
     private void OnHarvesterTaskEnded(Harvester harvester)
     {

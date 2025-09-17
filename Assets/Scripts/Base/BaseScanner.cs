@@ -42,6 +42,8 @@ public class BaseScanner : MonoBehaviour
         {
             if (hit.TryGetComponent(out Resource resource))
             {
+                // Регистрируем ресурс в глобальном реестре
+                ResourceRegistry.Instance.RegisterResource(resource);
                 ResourceDetected?.Invoke(resource);
             }
         }

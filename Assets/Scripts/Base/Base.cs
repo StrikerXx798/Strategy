@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Base : MonoBehaviour
@@ -12,8 +11,6 @@ public class Base : MonoBehaviour
     [SerializeField] private int _resourcesToSpawn;
 
     public event Action StorageRefilled;
-
-    private Dictionary<Harvester, Resource> _harvesterResourceMap = new Dictionary<Harvester, Resource>();
 
     private void OnEnable()
     {
@@ -29,30 +26,37 @@ public class Base : MonoBehaviour
 
     private void SendHarvesterTask(Resource resource)
     {
-        if (_taskQueue.IsResourceProcessed(resource))
+        if (ResourceRegistry.Instance.IsResourceAssigned(resource))
             return;
 
         if (_taskQueue.HasFreeHarvesters() == false)
             return;
 
-        var harvester = _taskQueue.GetFreeHarvester(resource);
+        var harvester = _taskQueue.GetFreeHarvester();
 
         if (harvester == null)
             return;
 
-        _harvesterResourceMap[harvester] = resource;
-        harvester.StartTask(resource, _collectPoint.transform.position);
-        harvester.TaskEnded += EndHarvesterTask;
+        if (ResourceRegistry.Instance.AssignResourceToHarvester(resource, harvester))
+        {
+            harvester.StartTask(resource, _collectPoint.transform.position);
+            harvester.TaskEnded += EndHarvesterTask;
+        }
     }
 
     private void EndHarvesterTask(Harvester harvester)
     {
         harvester.TaskEnded -= EndHarvesterTask;
+        var assignedResources = ResourceRegistry.Instance.GetAssignedResources();
 
-        if (_harvesterResourceMap.TryGetValue(harvester, out Resource resource))
+        foreach (var resource in assignedResources)
         {
-            _taskQueue.ReleaseResource(resource);
-            _harvesterResourceMap.Remove(harvester);
+            if (ResourceRegistry.Instance.GetAssignedHarvester(resource) == harvester)
+            {
+                ResourceRegistry.Instance.ReleaseResource(resource);
+
+                break;
+            }
         }
 
         StorageRefilled?.Invoke();
