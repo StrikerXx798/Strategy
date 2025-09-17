@@ -3,6 +3,7 @@
 public class HarvesterSpawner : SpawnerBase<Harvester>
 {
     [SerializeField] private int _defaultSpawnCount;
+    [SerializeField] private BaseTaskQueue _taskQueue;
 
     private void Start()
     {
@@ -14,9 +15,10 @@ public class HarvesterSpawner : SpawnerBase<Harvester>
         }
     }
 
-    public Harvester Spawn()
+    public void Spawn()
     {
-        return SpawnItem();
+        var harvester = SpawnItem();
+        _taskQueue.AddHarvester(harvester);
     }
 
     protected override Harvester CreatePooledItem()

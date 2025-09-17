@@ -26,7 +26,6 @@ public abstract class SpawnerBase<T> : MonoBehaviour where T : MonoBehaviour
             collectionCheck: true
         );
     }
-
     protected T SpawnItem()
     {
         return _pool.Get();

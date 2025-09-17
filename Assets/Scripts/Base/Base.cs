@@ -15,16 +15,6 @@ public class Base : MonoBehaviour
 
     private Dictionary<Harvester, Resource> _harvesterResourceMap = new Dictionary<Harvester, Resource>();
 
-    private void Start()
-    {
-        var spawnedHarvesters = _harvesterSpawner.GetPooledItems();
-
-        foreach (var harvester in spawnedHarvesters)
-        {
-            _taskQueue.AddHarvester(harvester);
-        }
-    }
-
     private void OnEnable()
     {
         _baseScanner.ResourceDetected += SendHarvesterTask;
@@ -74,9 +64,6 @@ public class Base : MonoBehaviour
             return;
 
         if (_baseStorage.TryClaimResources(_resourcesToSpawn))
-        {
-            var harvester = _harvesterSpawner.Spawn();
-            _taskQueue.AddHarvester(harvester);
-        }
+            _harvesterSpawner.Spawn();
     }
 }

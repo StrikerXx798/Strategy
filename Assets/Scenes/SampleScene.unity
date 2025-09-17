@@ -1125,6 +1125,7 @@ MonoBehaviour:
   _prefab: {fileID: 7089458475833083150, guid: 2945f82e02f7c244f81d80f7bc914835, type: 3}
   _maxPoolSize: 50
   _defaultSpawnCount: 3
+  _taskQueue: {fileID: 149768091}
 --- !u!4 &1781182407
 Transform:
   m_ObjectHideFlags: 0
